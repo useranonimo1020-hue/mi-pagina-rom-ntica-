@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumple 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Great Vibes', cursive;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      overflow: hidden;
+    }
+
+    .page {
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 100vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      transition: left 1s ease-in-out;
+    }
+
+    .page.active {
+      left: 0;
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #ff1493;
+      text-shadow: 2px 2px 5px #fff;
+    }
+
+    p {
+      font-size: 1.8rem;
+      color: #800040;
+      max-width: 600px;
+      margin-top: 1rem;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff1493;
+    }
+
+    /* 🎈 Globos flotando */
+    .balloon {
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      background: red;
+      border-radius: 50% 50% 45% 45%;
+      animation: float 8s infinite ease-in;
+      opacity: 0.7;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: #333;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Páginas -->
+<div class="page active" id="page1">
+  <h1>🎂 ¡Feliz Cumpleaños! 🎉</h1>
+  <p>
+    Hoy es un día muy especial, el día en que el mundo recibió el regalo de tu existencia.  
+    Eres una persona maravillosa; te mereces lo mejor y que este año esté lleno de bendiciones,  
+    de amor, salud y que cumplas muchas metas de lo que te has propuesto.  
+    Eres única y especial para mí.
+  </p>
+  <button onclick="nextPage()">Siguiente</button>
+</div>
+
+<div class="page" id="page2">
+  <h1>💖 Gracias por estar 💖</h1>
+  <p>
+    Gracias por ser parte de mi vida, por tus risas, tu cariño  
+    y por compartir momentos inolvidables.
+  </p>
+  <button onclick="nextPage()">Siguiente</button>
+</div>
+
+<div class="page" id="page3">
+  <h1>🌟 Disfruta tu día ✨</h1>
+  <p>
+    Espero que disfrutes tu día, que cada instante de hoy esté lleno de alegría,  
+    porque te lo mereces.
+  </p>
+  <button onclick="nextPage()">Última</button>
+</div>
+
+<div class="page" id="page4">
+  <h1>🎉 Con todo mi corazón 🎂</h1>
+  <p>
+    Te deseo un feliz cumpleaños de todo corazón.
+  </p>
+  <button onclick="restart()">Volver a leer</button>
+</div>
+
+
+  <!-- 🎈 Globos flotando -->
+  <script>
+    const totalBalloons = 25;
+    const colors = ["#ff4d4d", "#ffcc00", "#66ccff", "#ff99cc", "#99ff99"];
+    for (let i = 0; i < totalBalloons; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.animationDuration = (6 + Math.random() * 5) + 's';
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(balloon);
+    }
+
+    // Navegación entre páginas
+    let currentPage = 1;
+    function nextPage() {
+      document.getElementById(`page${currentPage}`).classList.remove('active');
+      currentPage++;
+      document.getElementById(`page${currentPage}`).classList.add('active');
+    }
+
+    function restart() {
+      document.getElementById(`page${currentPage}`).classList.remove('active');
+      currentPage = 1;
+      document.getElementById(`page${currentPage}`).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
